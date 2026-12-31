@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Central de Influenciadores | VeterinUp</title>
 <script>/* link das novidades: abre direto nas orientacoes, sem as boas-vindas */
-try{var in_=/^#(cavalo|cachorro)((?:\/[A-Za-z0-9_-]{15,})?)\?instalar(?:&r=([A-Za-z0-9_-]+))?$/.exec(location.hash);if(in_){localStorage.setItem("cvu_welcome_"+in_[1],"1");localStorage.setItem("cvu_chegada","1");history.replaceState(null,"","#"+in_[1]+in_[2]);
+try{var in_=/^#(cavalo|cachorro)((?:\/[A-Za-z0-9_-]{15,})?)\?instalar(?:&r=([A-Za-z0-9_-]+))?$/.exec(location.hash);if(in_){if(localStorage.getItem("cvu_cad")!==in_[1])localStorage.setItem("cvu_welcome_"+in_[1],"1");localStorage.setItem("cvu_chegada","1");history.replaceState(null,"","#"+in_[1]+in_[2]);
 if(in_[3]&&!localStorage.getItem("cvu_log_"+in_[1])){try{var rg_=JSON.parse(decodeURIComponent(escape(atob(in_[3].replace(/-/g,"+").replace(/_/g,"/")))));if(Array.isArray(rg_)){rg_=rg_.filter(function(x){return x&&/^https?:\/\//.test(x.l||"")}).slice(0,60).map(function(x){return {t:String(x.t||""),l:String(x.l),d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:"",o:String(x.o||"")}});if(rg_.length)localStorage.setItem("cvu_log_"+in_[1],JSON.stringify(rg_))}}catch(e){}}}}catch(e){}
 try{var nv_=/^#(cavalo|cachorro)\/novidades$/.exec(location.hash);if(nv_){localStorage.setItem("cvu_welcome_"+nv_[1],"1");history.replaceState(null,"","#"+nv_[1]);window.addEventListener("load",function(){setTimeout(function(){var b=document.getElementById("esHome");if(b)b.click()},150)})}}catch(e){}</script>
 <link rel="preload" as="script" href="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js">
@@ -384,7 +384,7 @@ body[data-brand=cachorro] .k1{background:#8CCAE0;color:#542430}body[data-brand=c
 .cb>div{border-radius:18px;padding:16px 4px 14px;text-align:center;font-size:16px;font-weight:800}
 .cb svg{display:block;width:28px;height:28px;margin:0 auto 7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cb u{text-decoration:none;font-size:20px;font-weight:800}
-.tb{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:20px;background:#8CCAE0;color:#542430}.tb img{flex:0 0 74px;width:74px;height:auto}.tb p{font-size:15px;line-height:1.4}.tb b{display:block;font-size:16.5px;font-weight:800;line-height:1.25;margin-bottom:3px}body[data-brand=cachorro] .tb{display:none}
+.tb{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid var(--line)}.tb span{display:flex;flex:0 0 auto}.tb img{width:54px;height:54px;border-radius:50%;border:3px solid #fff}.tb img+img{margin-left:-16px}.tb p{font-size:15px;line-height:1.4}.tb b{display:block;font-size:16.5px;font-weight:800;line-height:1.25;margin-bottom:3px}body[data-brand=cachorro] .tb{display:none}
 .cb-f{margin-top:12px;font-size:15.5px;line-height:1.45}
 .ex-m{margin-top:22px}.ex-m:first-child{margin-top:0}
 .ex-t{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:20px;font-weight:800}
@@ -852,6 +852,7 @@ montar();
       <img class="qt-i" id="qtI" alt="">
     </div>
     <p class="qt-p"><b>E não precisa postar todos.</b> Eles só precisam estar na sua pasta.</p>
+    <div class="tb"><span><img src="img/cachorro-avatar.png" alt=""><img src="img/gato-avatar.png" alt=""></span><p><b>Recebeu Cachorro Forte ou Gato Forte?</b>Eles também merecem aparecer nos seus vídeos.</p></div>
     <h3 class="ex-h">Você não grava 25 vezes</h3>
     <div class="cb">
       <div class="k1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Gancho</div><u>+</u>
@@ -859,7 +860,6 @@ montar();
       <div class="k3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg>CTA</div>
     </div>
     <p class="cb-f">Grave cinco ganchos, cinco copys e um CTA. Trocando as partes, os 25 ficam prontos.</p>
-    <div class="tb" id="tbC"><img src="img/e-gold.webp" alt=""><p><b>Também recebeu Cachorro Forte?</b>O seu cachorro merece aparecer nos vídeos.</p></div>
     <h3 class="ex-h">O que mostrar no vídeo</h3>
     <p class="lead" style="margin-top:0">Reunimos o que mais deu certo até aqui. Conte sempre do seu jeito.</p>
     <div class="es-c"><div class="es-t" aria-hidden="true"><img class="an" id="esAn" alt=""><img class="pt" id="esPt" alt=""><span id="esLg"></span></div>
@@ -1549,14 +1549,32 @@ window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname)
   var c=caixa("ch","Entrar no aplicativo",'<b>Entre com o seu Gmail</b><p>Digite o mesmo Gmail que você usou no cadastro. Assim o aplicativo já abre com a sua pasta.</p><input id="chIn" type="text" inputmode="email" autocomplete="email" placeholder="seunome@gmail.com" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Seu Gmail"><button type="button" class="btn" id="chOk">Entrar</button><button type="button" class="btn alt" id="chCad">Primeira vez? Fazer meu cadastro</button><p style="font-size:13px;margin:10px 0 0">Depois de entrar, mostramos como colocar o aplicativo na tela do seu celular.</p>');
   var E="https://script.google.com/macros/s/AKfycbzsCKGcRIepgHQLrPnthroPKrVWUXjYdfPFrkFRDhTDriAQT9zztIhXUKElY6samvrq9g/exec?marca=";
   function buscar(){var h=$("chIn").value.trim();if(!h){$("chIn").focus();return}
-    $("chOk").textContent="Entrando...";location.href=E+marca()+"&entrar="+encodeURIComponent(h)}
-  $("chCad").addEventListener("click",function(){location.href=E+marca()});
+    $("chOk").textContent="Entrando...";abrir(E+marca()+"&entrar="+encodeURIComponent(h),1)}
+  /* Quem vai fazer o cadastro ve as boas-vindas quando volta. */
+  $("chCad").addEventListener("click",function(){try{localStorage.setItem("cvu_cad",marca());localStorage.removeItem("cvu_welcome_"+marca())}catch(e){}abrir(E+marca())});
+  /* EMB: cadastro e login abrem dentro do aplicativo e ele entra sozinho (precisa do codigo novo do cadastro). */
+  var EMB=!!window.__emb;
+  function abrir(u,esconde){if(!EMB){location.href=u;return}
+    var f=$("cdF");if(f)f.remove();f=document.createElement("iframe");f.id="cdF";f.title="Cadastro";f.src=u;
+    f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:200;background:#f5f7f8;visibility:"+(esconde?"hidden":"visible");c.appendChild(f);
+    if(esconde)setTimeout(function(){mostra(f)},9000)}
+  function mostra(f){if(f&&f.isConnected)f.style.visibility="visible"}
+  window.addEventListener("message",function(e){var d=e.data;
+    if(!$("cdF")||!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.cvu!==1)return;
+    if(d.mostrar===1){mostra($("cdF"));$("chOk").textContent="Entrar";return}
+    if(!/^(cavalo|cachorro)$/.test(d.marca)||!/^[A-Za-z0-9_-]{15,}$/.test(d.pasta))return;
+    location.hash="#"+d.marca+"/"+d.pasta});
+  /* Terminou em outra janela: ao voltar, entra sozinho. */
+  function voltou(){var b=marca();if(document.body.classList.contains("trava")&&pasta(b))location.hash="#"+b+"/"+pasta(b)}
+  window.addEventListener("storage",voltou);window.addEventListener("focus",voltou);window.addEventListener("pageshow",voltou);document.addEventListener("visibilitychange",voltou);
   $("chOk").addEventListener("click",buscar);$("chIn").addEventListener("keydown",function(e){if(e.key==="Enter")buscar()});
   function ver(){var b=marca(),ok=b==="cavalo"||b==="cachorro",q=flag();
     var fecha=ok&&!pasta(b)&&(!!q||!(pasta("cavalo")||pasta("cachorro")));
     c.classList.toggle("hide",!fecha);document.body.classList.toggle("trava",fecha);
-    if(fecha){if(!SA)flag(1);try{localStorage.setItem("cvu_welcome_"+b,"1")}catch(e){}var w=$("wel");if(w)w.classList.add("hide")}
-    else if(ok&&q&&pasta(b)){if(document.readyState==="complete")instalar();else window.addEventListener("load",instalar)}
+    if(fecha){if(!SA)flag(1);try{if(localStorage.getItem("cvu_cad")!==b)localStorage.setItem("cvu_welcome_"+b,"1")}catch(e){}var w=$("wel");if(w)w.classList.add("hide")}
+    if(ok&&!fecha&&pasta(b)){var cf=$("cdF");if(cf)cf.remove();
+      try{if(localStorage.getItem("cvu_cad")===b){localStorage.removeItem("cvu_cad");var W=$("wel");if(!localStorage.getItem("cvu_welcome_"+b)&&W&&W.classList.contains("hide"))$("replayWelcome").click()}}catch(e){}}
+    if(!fecha&&ok&&q&&pasta(b)){if(document.readyState==="complete")instalar();else window.addEventListener("load",instalar)}
     /* iPhone: o icone da tela inicial guarda este endereco, entao ele precisa levar a pasta. */
     if(ok&&pasta(b)&&location.hash==="#"+b)history.replaceState(null,"","#"+b+"/"+pasta(b));
   }
