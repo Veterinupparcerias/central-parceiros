@@ -326,6 +326,7 @@ header.top .wrap{gap:10px}
 }
 #pm,.mvx{position:fixed;inset:0;z-index:90;background:rgba(20,30,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 #pm.hide,.mvx.hide{display:none!important}
+body.trava{overflow:hidden}body.trava>*:not(#ch):not(script):not(style){visibility:hidden!important}body.trava #ch{align-items:center;background:var(--soft);overflow:auto}
 #pm .pc,.mvx .pc{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:22px 18px 16px;box-shadow:0 12px 40px rgba(20,30,40,.35);text-align:center;display:flex;flex-direction:column;gap:8px}
 #pm .pi,.mvx .pi{width:52px;height:52px;margin:0 auto 2px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
 #pm .pi svg,.mvx .pi svg{width:26px;height:26px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1367,7 +1368,8 @@ function setManifest(){
     var real=/(netlify\.app|github\.io)$/.test(location.hostname);
     var url=real?("manifest-"+mb+".webmanifest"):URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
     var old=$("link[rel=manifest]");if(old)old.remove();
-    var l=document.createElement("link");l.rel="manifest";l.href=url;document.head.appendChild(l);
+    var ip=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    if(!ip){var l=document.createElement("link");l.rel="manifest";l.href=url;document.head.appendChild(l)}
     $$("link[rel=apple-touch-icon],link[rel=icon]").forEach(function(x){x.remove()});
     var a=document.createElement("link");a.rel="apple-touch-icon";a.setAttribute("sizes","180x180");a.href=real?("icons/"+mb+"-180.png"):I.a;document.head.appendChild(a);
     var f=document.createElement("link");f.rel="icon";f.type="image/png";f.href=real?("icons/"+mb+"-192.png"):I.m;document.head.appendChild(f);
@@ -1507,18 +1509,26 @@ window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname)
     $("mvNo").addEventListener("click",function(){m.classList.add("hide")});
     return
   }
-  /* Chegada no aplicativo novo: acha a pasta pelo @ e mostra como por na tela inicial. */
-  var b=marca(),q=null;try{q=localStorage.getItem("cvu_chegada")}catch(e){}
-  if(!q||(b!=="cavalo"&&b!=="cachorro"))return;
-  function instalar(){try{localStorage.removeItem("cvu_chegada")}catch(e){}
+  /* O aplicativo so abre para quem entrou com o Gmail do cadastro ou fez o cadastro. */
+  var SA=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  function flag(v){try{if(v===undefined)return localStorage.getItem("cvu_chegada");if(v)localStorage.setItem("cvu_chegada","1");else localStorage.removeItem("cvu_chegada")}catch(e){return null}}
+  function instalar(){flag(0);if(SA)return;
     setTimeout(function(){var i=$("ins");if(!i)return;var h=i.previousElementSibling||i;window.scrollTo(0,h.getBoundingClientRect().top+window.pageYOffset-90)},600)}
-  if(pasta(b))return document.readyState==="complete"?instalar():window.addEventListener("load",instalar);
   var c=caixa("ch","Entrar no aplicativo",'<b>Entre com o seu Gmail</b><p>Digite o mesmo Gmail que você usou no cadastro. Assim o aplicativo já abre com a sua pasta.</p><input id="chIn" type="text" inputmode="email" autocomplete="email" placeholder="seunome@gmail.com" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Seu Gmail"><button type="button" class="btn" id="chOk">Entrar</button><button type="button" class="btn alt" id="chCad">Primeira vez? Fazer meu cadastro</button><p style="font-size:13px;margin:10px 0 0">Depois de entrar, mostramos como colocar o aplicativo na tela do seu celular.</p>');
   var E="https://script.google.com/macros/s/AKfycbzsCKGcRIepgHQLrPnthroPKrVWUXjYdfPFrkFRDhTDriAQT9zztIhXUKElY6samvrq9g/exec?marca=";
   function buscar(){var h=$("chIn").value.trim();if(!h){$("chIn").focus();return}
     $("chOk").textContent="Entrando...";location.href=E+marca()+"&entrar="+encodeURIComponent(h)}
   $("chCad").addEventListener("click",function(){location.href=E+marca()});
   $("chOk").addEventListener("click",buscar);$("chIn").addEventListener("keydown",function(e){if(e.key==="Enter")buscar()});
+  function ver(){var b=marca(),ok=b==="cavalo"||b==="cachorro",q=flag();
+    var fecha=ok&&!pasta(b)&&(!!q||!(pasta("cavalo")||pasta("cachorro")));
+    c.classList.toggle("hide",!fecha);document.body.classList.toggle("trava",fecha);
+    if(fecha){if(!SA)flag(1);try{localStorage.setItem("cvu_welcome_"+b,"1")}catch(e){}var w=$("wel");if(w)w.classList.add("hide")}
+    else if(ok&&q&&pasta(b)){if(document.readyState==="complete")instalar();else window.addEventListener("load",instalar)}
+    /* iPhone: o icone da tela inicial guarda este endereco, entao ele precisa levar a pasta. */
+    if(ok&&pasta(b)&&location.hash==="#"+b)history.replaceState(null,"","#"+b+"/"+pasta(b));
+  }
+  ver();window.addEventListener("hashchange",ver);document.addEventListener("click",function(e){if(e.target.closest("[data-pick]"))ver()});
   window.addEventListener("pageshow",function(){$("chOk").textContent="Entrar"})
 })();
 if(window.__copia)document.querySelectorAll("svg text").forEach(function(t){if(t.textContent==="admirable-mochi...")t.textContent="central-parceiros"});
