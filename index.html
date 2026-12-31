@@ -553,6 +553,7 @@ var cc=E("style");cc.textContent="#avList{display:flex;flex-direction:column}"
 +".nt.camp{order:-1;border:0!important;color:#fff;background:linear-gradient(135deg,#ff6a00,#e0004d)!important;box-shadow:0 10px 24px rgba(224,0,77,.35);padding:16px 14px}"
 +".nt.camp.fb{order:-1;background:linear-gradient(135deg,#7c2ae8,#3b0a8f)!important;box-shadow:0 10px 24px rgba(91,27,190,.35)}"
 +".nt.camp.es1{background:linear-gradient(135deg,#0091ff,#0a2fd6)!important;box-shadow:0 10px 24px rgba(10,60,214,.35)}.nt.camp.es1 .ni{color:#0a3fd6!important}.nt.camp.es1{padding:13px 13px}.nt.camp.es1 .ni,.nt.camp.es1 time{display:none}.nt.camp.es1 .tg{font-size:9.5px;padding:3px 9px}.nt.camp.es1 .nb b{font-size:15.5px;line-height:1.2;margin-top:4px}.nt.camp.es1 .nb p{font-size:12.5px;line-height:1.35;margin:3px 0 0}.nt.camp.es1 .cpg{display:inline-block;width:auto;padding:7px 20px;font-size:12.5px;margin:8px 0 0}.nt.camp.es1 .cpa{flex-basis:54px;width:54px;margin-top:0;align-self:center;background:#ffe500;object-position:50% 20%}"
++".nt.camp.q25{order:-2;background:linear-gradient(145deg,#f1b51c,#c78300)!important;box-shadow:0 10px 24px rgba(120,80,0,.28);padding:18px 16px}body[data-brand=cachorro] .nt.camp.q25{background:#8CCAE0!important;box-shadow:0 10px 24px rgba(60,110,130,.28)}.nt.camp.q25 .ni,.nt.camp.q25 time{display:none}.nt.camp.q25 .nb b,.nt.camp.q25 .nb p{color:#1f1f1f!important}body[data-brand=cachorro] .nt.camp.q25 .nb b,body[data-brand=cachorro] .nt.camp.q25 .nb p{color:#542430!important}.nt.camp.q25 .nb b{font-size:20px;line-height:1.2}.nt.camp.q25 .nb b em{display:block;font-style:normal;font-size:88px;line-height:.9;letter-spacing:-.05em;margin:6px 0}.nt.camp.q25 .nb p{font-size:15.5px;font-weight:600;line-height:1.4;margin-top:8px}.nt.camp.q25 .tg{background:#1f1f1f;color:#fff!important}.nt.camp.q25 .cpg{background:#1f1f1f;color:#fff}body[data-brand=cachorro] .nt.camp.q25 .tg,body[data-brand=cachorro] .nt.camp.q25 .cpg{background:#542430;color:#fff!important}"
 +".nt.camp b{color:#fff;font-size:17px;line-height:1.25;margin-top:6px}.nt.camp p,.nt.camp time,.nt.camp .al{color:#fff!important}"
 +".nt.camp .tg{display:inline-block;background:#ffe500;color:#1d1d1d!important;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}"
 +".nt.camp .ni{background:#fff!important;color:#e0004d!important}.nt.camp.fb .ni{color:#5b1bbe!important}.nt.camp .dot{background:#ffe500}"
@@ -562,12 +563,13 @@ document.head.appendChild(cc);
 var MEGA='<svg viewBox="0 0 24 24"><path d="M3 10v4h4l9 5V5L7 10zM19 9a4 4 0 0 1 0 6M8 14l1 6h3"/></svg>';
 function realcar(){
   Array.prototype.forEach.call(document.querySelectorAll("#avList .nt:not(.camp)"),function(c){
-    var t=c.querySelector(".tg"),h=c.querySelector("b");if(!t||!h||!(/^Campanha nova/.test(t.textContent)||/não pode faltar/.test(h.textContent)))return;
-    var ess=/não pode faltar/.test(h.textContent),fab=/fábrica/.test(h.textContent),k=br();c.classList.add("camp");if(fab)c.classList.add("fb");if(ess)c.classList.add("es1");
+    var t=c.querySelector(".tg"),h=c.querySelector("b");if(!t||!h||!(/^Campanha nova/.test(t.textContent)||/não pode faltar|^25 vídeos/.test(h.textContent)))return;
+    var q25=/^25 vídeos/.test(h.textContent),ess=q25||/não pode faltar/.test(h.textContent),fab=/fábrica/.test(h.textContent),k=br();c.classList.add("camp");if(fab)c.classList.add("fb");if(ess)c.classList.add(q25?"q25":"es1");
     c.querySelector(".ni").innerHTML=MEGA;
     var old=c.querySelector(".ac");if(old){var al=c.querySelector(".al");if(al)al.remove();old.remove()}
-    var g=E("button","cpg",ess?"Ver agora":fab?"Ver a campanha da fábrica":"Ver a campanha do calor");g.type="button";g.addEventListener("click",function(){if(ess){var eh=$("#esHome");if(eh)eh.click()}else if(fab)window.abrirFab(k);else window.abrirCampanha&&window.abrirCampanha(k)});
+    var g=E("button","cpg",q25?"Ver como fazer":ess?"Ver agora":fab?"Ver a campanha da fábrica":"Ver a campanha do calor");g.type="button";g.addEventListener("click",function(){if(ess){var eh=$("#esHome");if(eh)eh.click()}else if(fab)window.abrirFab(k);else window.abrirCampanha&&window.abrirCampanha(k)});
     c.querySelector(".nb").insertBefore(g,c.querySelector("time"));
+    if(q25){h.innerHTML="<em>25</em> vídeos<br>para cada marca";return}
     var im=E("img","cpa");im.alt="";im.src=ess?"img/e-"+k+".webp":U("dq-"+(fab?"fab":"calor")+"-"+k);c.appendChild(im);
   });
 }
@@ -1423,7 +1425,7 @@ window.addEventListener("hashchange",function(){var b=brandFromHash();if(b&&b===
 /* AVISOS DO PARCEIRO */
 var AVS="cvu_av_seen";
 var AVI={way:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',soon:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',late:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.3"/>',rec:'<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/>',post:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',sol:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',tip:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>'};
-var AVA={ess:["Ver as orientações",function(){go("conteudo")}],prod:["Ver ficha dos produtos",function(){go("produtos")}],how:["Ver orientações",function(){go("conteudo")}],reg:["Registrar meu post",function(){go("registrar")}],tt:["Conhecer o TikTok Shop",function(){go("tiktok")}],wa:["Falar com a Geovana",function(){window.open(WA+"?text="+encodeURIComponent("Oi, Geovana! Sou parceiro(a) da "+BRANDS[brand].name+" e queria falar sobre o meu pedido."),"_blank")}]};
+var AVA={vd:["Ver como fazer",function(){go("conteudo")}],ess:["Ver as orientações",function(){go("conteudo")}],prod:["Ver ficha dos produtos",function(){go("produtos")}],how:["Ver orientações",function(){go("conteudo")}],reg:["Registrar meu post",function(){go("registrar")}],tt:["Conhecer o TikTok Shop",function(){go("tiktok")}],wa:["Falar com a Geovana",function(){window.open(WA+"?text="+encodeURIComponent("Oi, Geovana! Sou parceiro(a) da "+BRANDS[brand].name+" e queria falar sobre o meu pedido."),"_blank")}]};
 function avFid(){return store("cvu_folder_"+brand)||""}
 function avPosts(){return (store("cvu_log_"+brand)||[]).map(function(x){return x.d}).filter(Boolean)}
 function avSeen(){return store(AVS)||[]}

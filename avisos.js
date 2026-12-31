@@ -121,6 +121,6 @@ function build(person,hoje,posts){
 function extra(marca){return [{id:"tt:1",kind:"tt",tag:"Novidade",date:"2026-12-19",title:"Amplie a sua parceria no TikTok Shop",text:"Você também pode vender pelo TikTok Shop. Os parceiros da "+(marca||"marca")+" estão com ótimas vendas por lá. Quer conhecer?",acts:["tt","wa"]}]}
 /* novidade de conteudo, um aviso separado para cada marca */
 var NOVO={cavalo:"Tem cenas que são obrigatórias nos seus vídeos e aumentam a sua performance como influenciador. Você sabe quais são?",cachorro:"Tem cenas que são obrigatórias nos seus vídeos e aumentam a sua performance como influenciador. Você sabe quais são?"};
-function novo(m){return NOVO[m]?[{id:"ess1:"+m,kind:"tip",tag:"Importante",date:"2026-12-31",title:"O que não pode faltar nos seus conteúdos",text:NOVO[m],acts:["ess"]}]:[]}
+function novo(m){return NOVO[m]?[{id:"vd25:"+m,kind:"tip",tag:"Próximo envio",date:"2026-12-31",title:"25 vídeos para cada marca",text:"Entregou os 25 na sua pasta, uma maior quantidade de produtos no seu próximo envio já está garantida.",acts:["vd"]},{id:"ess1:"+m,kind:"tip",tag:"Importante",date:"2026-12-31",title:"O que não pode faltar nos seus conteúdos",text:NOVO[m],acts:["ess"]}]:[]}
 root.VUAV={novo:novo,lookup:lookup,build:build,tips:tips,extra:extra,hour:hour,today:today,fmt:fmt,diff:diff};
 })(typeof window!=="undefined"?window:globalThis);
