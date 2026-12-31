@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Central de Influenciadores | VeterinUp</title>
+<script>/* link das novidades: abre direto nas orientacoes, sem as boas-vindas */
+try{var nv_=/^#(cavalo|cachorro)\/novidades$/.exec(location.hash);if(nv_){localStorage.setItem("cvu_welcome_"+nv_[1],"1");history.replaceState(null,"","#"+nv_[1]);window.addEventListener("load",function(){setTimeout(function(){var b=document.getElementById("esHome");if(b)b.click()},150)})}}catch(e){}</script>
 <link rel="preload" as="script" href="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js">
 <meta name="claude:search" content="Central de parceiros da VeterinUp para influenciadores das marcas Cavalo Forte e Cachorro Forte. Mostra o briefing da parceria, regras de conteúdo, fichas de produto com rótulos, destaque do TikTok Shop e um caderno para registrar cada postagem. Visual limpo nas cores da VeterinUp, pensado para celular e para adicionar à tela inicial.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
