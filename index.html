@@ -372,8 +372,16 @@ body[data-brand=cachorro] .es-t .an{width:122px;left:-6px;top:52px}body[data-bra
 .es-l{list-style:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:2px 16px}
 .es-l li{padding:13px 0;border-top:1px solid var(--line)}.es-l li:first-child{border-top:0}
 .es-l b{display:block;font-size:15.5px;font-weight:800}.es-l span{display:block;font-size:14px;color:#4a5155;margin-top:2px}
+.ex-m{margin-top:22px}.ex-m:first-child{margin-top:0}
+.ex-t{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:20px;font-weight:800}
+.ex-t img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 46px}
+.ex-c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.ex-c p{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;font-size:15px;line-height:1.4;padding:7px 0}
+.ex-c p+p{border-top:1px solid var(--line)}
+.ex-c i{font-style:normal;font-size:12.5px;font-weight:800;color:#5b6164}
+.ex-c .g{font-weight:800;font-size:16.5px;line-height:1.3}
+.es h3.ex-h{font-size:19px;margin-top:26px}
 .es h3{font-size:16px;font-weight:800;margin:20px 0 10px}
-.es-g{display:grid;gap:8px}.es-g p{background:var(--soft);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.35}
 .es-s{display:grid;gap:8px}.es-s div{display:grid;grid-template-columns:1fr 18px 1.15fr;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.35}
 .es-s i{font-style:normal;color:#5b6164}.es-s b{font-weight:800}
 .es-s svg{width:18px;height:18px;fill:none;stroke:var(--a);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -824,8 +832,8 @@ montar();
     <div class="es-c"><div class="es-t" aria-hidden="true"><img class="an" id="esAn" alt=""><img class="pt" id="esPt" alt=""><span id="esLg"></span></div>
       <div><small>Primeiros 3 segundos</small><b id="esTi"></b><p id="esTx"></p></div></div>
     <ul class="es-l" id="esLi"></ul>
-    <h3>Ideias para começar</h3>
-    <div class="es-g" id="esGa"></div>
+    <h3 class="ex-h">Exemplos prontos de gancho, copy e CTA</h3>
+    <div id="esGa"></div>
     <h3>Trocas que ajudam muito</h3>
     <div class="es-s" id="esTr"></div>
   </div>
@@ -1182,21 +1190,42 @@ function renderPerfil(){
     var t=el("div");t.appendChild(el("h3","",x[0]));t.appendChild(el("p","",x[1]));d.appendChild(t);box.appendChild(d);
   });
 }
+/* Exemplos prontos: gancho, copy e CTA, uma marca embaixo da outra */
+var EXEMPLOS={
+ cavalo:{n:"Cavalo Forte",l:[
+  ["Ela tem 2 anos, e olha o que entra na rotina dela.","Todo dia eu coloco a medida do rótulo e misturo na ração.","O link está na minha bio. Compre direto da fábrica."],
+  ["Seu potro está aproveitando a fase de crescimento?","O meu também está nessa fase. Aqui é o Cavalo Forte Crescimento que entra na ração dele.","Tem potro em casa? Conheça pelo link da minha bio."],
+  ["Quem paga essa conta?","O Cavalo Forte vem direto da fábrica, sem atravessador no meio.","Compre direto da fábrica pelo link da minha bio."],
+  ["Por que gastar mais para suplementar seu cavalo?","Eu compro direto de quem faz. Sai da fábrica e vem para a minha baia.","Faça o seu pedido pelo link da minha bio."],
+  ["Seu cavalo pode entregar muito mais.","Treino, bom manejo e suplementação na rotina. É assim que eu cuido do meu.","Coloque o Cavalo Forte na rotina dele. Link na bio."],
+  ["Antes de escolher um suplemento, olha o que tem dentro.","Eu viro o balde, mostro o rótulo e leio três ingredientes com você.","Quer ver o rótulo completo? Link na minha bio."]]},
+ cachorro:{n:"Cachorro Forte",l:[
+  ["Antes de escolher, olha o que tem dentro.","O Gold tem ômega 3, condroitina e probióticos. Está tudo no rótulo.","Conheça o Gold pelo link da minha bio."],
+  ["Você sabe quem está por trás do que o seu cachorro come?","Por trás do Cachorro Forte existem pessoas. Vem direto da fábrica para a minha casa.","Compre direto da fábrica pelo link da minha bio."],
+  ["Pare de comprar vários potes.","O Gold reúne ômega 3, condroitina e probióticos em um pote só.","Garanta o seu Gold no link da minha bio."],
+  ["Olha o que entra na comida dele todo dia.","A medida do rótulo, misturada na ração. Simples assim.","Coloque na rotina do seu também. Link na bio."],
+  ["Continue cuidando.","Aqui o cuidado é de todo dia. Comecei a observar mais a pelagem e a disposição dele.","O seu já está acabando? Peça outro no link da bio."],
+  ["Olha o Aminocão indo direto na ração.","É em pó, fácil de misturar, e eu sigo a medida do rótulo.","Conheça o Aminocão pelo link da minha bio."]]},
+ gato:{n:"Gato Forte",l:[
+  ["Seu gato vive se lambendo?","O meu também cuida muito da pelagem. Eu cuido junto, com o Gato Forte na comida dele.","Conheça o Gato Forte pelo link da minha bio."],
+  ["Olha a pelagem dele de pertinho.","O Gato Forte Pelo e Derme tem taurina, ômega 3 e biotina.","Quer para o seu gato? O link está na minha bio."],
+  ["Olha a medida que vai na comida dele.","É só isso, a medida do rótulo. E tem aroma de frango.","Garanta o do seu gato no link da minha bio."],
+  ["Será que ele vai gostar?","Misturei o Gato Forte na comida agora. Olha a reação dele.","Faça o teste com o seu. Link na minha bio."]]}
+};
 /* O essencial do video, separado por marca */
 var ESS={
  cavalo:{an:"img/e-cavalo.webp",pt:"img/e-balde.webp",lg:"Ela tem 2 anos",ti:"Você, o cavalo e o pote",tx:"Os três juntos, logo na primeira cena.",
   li:[["Uma frase curta na tela","Conte algo real: a idade, a prova ou há quanto tempo ele usa."],["O pote bem de perto","Com a marca e o rótulo fáceis de ler."],["Uma ideia por vídeo","Um assunto só fica mais fácil de lembrar."],["O uso na rotina","Mostre a medida e a mistura na ração."],["De 15 a 30 segundos","E termine convidando para o seu link."]],
-  ga:["“Ela tem 2 anos, e olha o que entra na rotina dela.”","“Seu potro está na fase de crescimento? O meu também.”","“Esse aqui vem direto da fábrica.”"],
   tr:[["Pista ou paisagem ao longe","Cavalo pertinho da câmera"],["Cavalo de costas","Cavalo de frente, com o pote"],["“Como anda o cuidado dele?”","“Ele corre prova todo mês”"]]},
  cachorro:{an:"img/e-cachorro.webp",pt:"img/e-gold.webp",lg:"O que tem dentro?",ti:"O seu pet e o pote na mão",tx:"Do lado da comida dele, logo na primeira cena.",
   li:[["Uma frase curta na tela","Diga o assunto do vídeo e o nome do produto."],["O que tem dentro","Abra o pote e cite dois ou três ingredientes do rótulo."],["Uma ideia por vídeo","Um assunto só fica mais fácil de lembrar."],["O uso na rotina","Mostre a medida e a mistura na comida."],["O começo combina com o resto","O produto que aparece no início é o mesmo do vídeo todo."]],
-  ga:["“Antes de escolher, olha o que tem dentro.”","“Você sabe quem está por trás do que o seu cachorro come?”","“Olha o que entra na comida dele todo dia.”"],
   tr:[["Só selfie ou carinho","Você, o seu pet e o pote"],["Pet longe da câmera","Pet pertinho, na hora da comida"],["“Ele merece o melhor”","“Tem ômega 3 e probióticos”"]]}
 };
 function renderEss(){
   var E=ESS[brand];$("#esAn").src=E.an;$("#esPt").src=E.pt;$("#esLg").textContent=E.lg;$("#esTi").textContent=E.ti;$("#esTx").textContent=E.tx;
   var l=$("#esLi");l.textContent="";E.li.forEach(function(x){var i=el("li");i.appendChild(el("b","",x[0]));i.appendChild(el("span","",x[1]));l.appendChild(i)});
-  var g=$("#esGa");g.textContent="";E.ga.forEach(function(x){g.appendChild(el("p","",x))});
+  var g=$("#esGa");g.textContent="";(brand==="cavalo"?["cavalo","cachorro","gato"]:["cachorro","gato"]).forEach(function(m){var X=EXEMPLOS[m],d=el("div","ex-m"),t=el("div","ex-t"),im=el("img");d.setAttribute("data-m",m);im.src="img/"+m+"-avatar.png";im.alt="";t.appendChild(im);t.appendChild(el("span","",X.n));d.appendChild(t);
+    X.l.forEach(function(x){var c=el("div","ex-c");["Gancho","Copy","CTA"].forEach(function(k,i){var q=el("p");q.appendChild(el("i","",k));q.appendChild(el("span",i?"":"g",x[i]));c.appendChild(q)});d.appendChild(c)});g.appendChild(d)});
   var t=$("#esTr");t.textContent="";E.tr.forEach(function(x){var d=el("div");d.appendChild(el("i","",x[0]));var s=el("span");s.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';d.appendChild(s);d.appendChild(el("b","",x[1]));t.appendChild(d)});
   $("#ehAn").src=E.an;$("#ehPt").src=E.pt;$("#ehLg").textContent=E.lg;
 }
