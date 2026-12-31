@@ -4,7 +4,7 @@ var C="cvu-app-1",OK='id="v-inicio"';
 var BASE=["avisos.js","data/envios.json","img/veterinup.png","img/cavalo-laranja.png","img/cachorro.png","img/cavalo-avatar.png","img/cachorro-avatar.png","img/e-cavalo.webp","img/e-cachorro.webp","img/e-balde.webp","img/e-gold.webp"];
 var R=new URL("./",self.location.href).pathname; /* pasta onde o app esta */
 /* As atualizacoes ficam na copia do GitHub; o link principal busca la e, se nao der, usa o que tem aqui. */
-var G=/netlify\.app$/.test(self.location.hostname)?"https://geovanapublicidade1-dot.github.io/central-parceiros/":"";
+var G=/netlify\.app$/.test(self.location.hostname)?"https://veterinupparcerias.github.io/central-parceiros/":"";
 function buscar(cam,op,vale){
   function tenta(u,o){return fetch(u,o).then(function(r){
     if(!r.ok)throw 0;
