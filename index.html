@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Central de Influenciadores | VeterinUp</title>
 <script>/* link das novidades: abre direto nas orientacoes, sem as boas-vindas */
+try{var in_=/^#(cavalo|cachorro)((?:\/[A-Za-z0-9_-]{15,})?)\?instalar(?:&r=([A-Za-z0-9_-]+))?$/.exec(location.hash);if(in_){localStorage.setItem("cvu_welcome_"+in_[1],"1");localStorage.setItem("cvu_chegada","1");history.replaceState(null,"","#"+in_[1]+in_[2]);
+if(in_[3]&&!localStorage.getItem("cvu_log_"+in_[1])){try{var rg_=JSON.parse(decodeURIComponent(escape(atob(in_[3].replace(/-/g,"+").replace(/_/g,"/")))));if(Array.isArray(rg_)){rg_=rg_.filter(function(x){return x&&/^https?:\/\//.test(x.l||"")}).slice(0,60).map(function(x){return {t:String(x.t||""),l:String(x.l),d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:"",o:String(x.o||"")}});if(rg_.length)localStorage.setItem("cvu_log_"+in_[1],JSON.stringify(rg_))}}catch(e){}}}}catch(e){}
 try{var nv_=/^#(cavalo|cachorro)\/novidades$/.exec(location.hash);if(nv_){localStorage.setItem("cvu_welcome_"+nv_[1],"1");history.replaceState(null,"","#"+nv_[1]);window.addEventListener("load",function(){setTimeout(function(){var b=document.getElementById("esHome");if(b)b.click()},150)})}}catch(e){}</script>
 <link rel="preload" as="script" href="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js">
 <meta name="claude:search" content="Central de parceiros da VeterinUp para influenciadores das marcas Cavalo Forte e Cachorro Forte. Mostra o briefing da parceria, regras de conteúdo, fichas de produto com rótulos, destaque do TikTok Shop e um caderno para registrar cada postagem. Visual limpo nas cores da VeterinUp, pensado para celular e para adicionar à tela inicial.">
@@ -318,14 +320,15 @@ header.top .wrap{gap:10px}
 .swap .st{display:none}
 .swap .si{display:block}
 }
-#pm{position:fixed;inset:0;z-index:90;background:rgba(20,30,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-#pm.hide{display:none!important}
-#pm .pc{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:22px 18px 16px;box-shadow:0 12px 40px rgba(20,30,40,.35);text-align:center;display:flex;flex-direction:column;gap:8px}
-#pm .pi{width:52px;height:52px;margin:0 auto 2px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
-#pm .pi svg{width:26px;height:26px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#pm b{font-size:18px}
-#pm p{font-size:14px;color:#5b6164}
-#pm .btn{width:100%}
+#pm,.mvx{position:fixed;inset:0;z-index:90;background:rgba(20,30,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#pm.hide,.mvx.hide{display:none!important}
+#pm .pc,.mvx .pc{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:22px 18px 16px;box-shadow:0 12px 40px rgba(20,30,40,.35);text-align:center;display:flex;flex-direction:column;gap:8px}
+#pm .pi,.mvx .pi{width:52px;height:52px;margin:0 auto 2px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+#pm .pi svg,.mvx .pi svg{width:26px;height:26px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pm b,.mvx b{font-size:18px}
+#pm p,.mvx p{font-size:14px;color:#5b6164}
+#pm .btn,.mvx .btn{width:100%}
+.mvx .btn{display:flex;align-items:center;justify-content:center}.mvx input{width:100%;font-size:17px;text-align:center;padding:13px;border:1.5px solid #d5d9dc;border-radius:14px;font-family:inherit}
 #pm .ps{font-size:13px;min-height:1.2em}
 .bdg{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:#E61F77;color:#fff;font:700 11px/19px Montserrat,system-ui,sans-serif;text-align:center;padding:0 5px;box-shadow:0 0 0 2px #fff}
 body[data-brand=cavalo] .bdg{background:#1f1f1f}
@@ -1406,7 +1409,7 @@ function avCard(x,seen){
 }
 function pushSync(){try{var OS=window.OneSignal;if(!OS||!OS.User||!window.__osReady)return;var f=avFid();if(f)OS.login(f);if(brand)OS.User.addTag("marca",brand)}catch(e){}}
 function avPush(){
-  if(window.__copia)return;
+  if(window.__copia||window.__antigo)return;
   var h=$("#avPush");
   if(!h){h=el("div","card hide");h.id="avPush";h.style.margin="0 0 12px";var l=$("#avList");l.parentNode.insertBefore(h,l)}
   h.textContent="";h.classList.add("hide");
@@ -1458,9 +1461,39 @@ if(b0){applyBrand(b0);go("inicio");if(!store("cvu_welcome_"+b0))openWel()}
 </script>
 <script>
 window.__copia=/github\.io$/.test(location.hostname);
+/* No endereco antigo: convida para o aplicativo novo e ja leva a pasta e os registros da pessoa. */
+window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname);
+(function(){
+  function marca(){return document.body.getAttribute("data-brand")||""}
+  function pasta(b){try{var f=JSON.parse(localStorage.getItem("cvu_folder_"+b)||'""');return /^[A-Za-z0-9_-]{15,}$/.test(f)?f:""}catch(e){return ""}}
+  function caixa(id,rot,h){var m=document.createElement("div");m.id=id;m.className="mvx";m.innerHTML='<div class="pc" role="dialog" aria-modal="true" aria-label="'+rot+'"><div class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M9.5 12h5M12.3 9.5l2.5 2.5-2.5 2.5"/></svg></div>'+h+'</div>';document.body.appendChild(m);return m}
+  function $(i){return document.getElementById(i)}
+  if(window.__antigo){
+    var N="https://veterinupparcerias.github.io/central-parceiros/";
+    var m=caixa("mv","Aplicativo novo",'<b>O aplicativo está de endereço novo</b><p>A sua pasta e o seu cadastro vão junto com você. É só abrir e adicionar na tela inicial do celular.</p><a class="btn" id="mvOk" target="_blank" rel="noopener">Abrir o aplicativo novo</a><button type="button" class="btn alt" id="mvNo">Agora não</button>');
+    $("mvOk").href=N;
+    $("mvOk").addEventListener("click",function(){var b=marca(),g="";if(b!=="cavalo"&&b!=="cachorro")return;
+      try{var l=JSON.parse(localStorage.getItem("cvu_log_"+b)||"[]").slice(0,60);if(l.length)g="&r="+btoa(unescape(encodeURIComponent(JSON.stringify(l)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){}
+      this.href=N+"#"+b+(pasta(b)?"/"+pasta(b):"")+"?instalar"+g});
+    $("mvNo").addEventListener("click",function(){m.classList.add("hide")});
+    return
+  }
+  /* Chegada no aplicativo novo: acha a pasta pelo @ e mostra como por na tela inicial. */
+  var b=marca(),q=null;try{q=localStorage.getItem("cvu_chegada")}catch(e){}
+  if(!q||(b!=="cavalo"&&b!=="cachorro"))return;
+  function instalar(){try{localStorage.removeItem("cvu_chegada")}catch(e){}
+    setTimeout(function(){var i=$("ins");if(!i)return;var h=i.previousElementSibling||i;window.scrollTo(0,h.getBoundingClientRect().top+window.pageYOffset-90)},600)}
+  if(pasta(b))return document.readyState==="complete"?instalar():window.addEventListener("load",instalar);
+  var c=caixa("ch","Achar a minha pasta",'<b>Qual é o seu @ do Instagram?</b><p>Assim o aplicativo já abre com a sua pasta. É só desta vez.</p><input id="chIn" type="text" placeholder="@seuinstagram" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Seu @ do Instagram"><button type="button" class="btn" id="chOk">Continuar</button><button type="button" class="btn alt" id="chNo">Agora não</button>');
+  function buscar(){var h=$("chIn").value.trim().replace(/^.*instagram\.com\//i,"").replace(/^@+/,"").replace(/[\/?].*$/,"").replace(/[^A-Za-z0-9._]/g,"");if(!h){$("chIn").focus();return}
+    $("chOk").textContent="Procurando...";location.href="https://script.google.com/macros/s/AKfycbzsCKGcRIepgHQLrPnthroPKrVWUXjYdfPFrkFRDhTDriAQT9zztIhXUKElY6samvrq9g/exec?marca="+marca()+"&buscar="+encodeURIComponent(h)}
+  $("chOk").addEventListener("click",buscar);$("chIn").addEventListener("keydown",function(e){if(e.key==="Enter")buscar()});
+  $("chNo").addEventListener("click",function(){c.classList.add("hide");instalar()});
+  window.addEventListener("pageshow",function(){$("chOk").textContent="Continuar"})
+})();
 if(window.__copia)document.querySelectorAll("svg text").forEach(function(t){if(t.textContent==="admirable-mochi...")t.textContent="central-parceiros"});
 window.pmShow=function(){
-  if(window.__copia)return;
+  if(window.__copia||window.__antigo)return;
   var m=document.getElementById("pm");
   if(!m){
     m=document.createElement("div");m.id="pm";m.className="hide";
@@ -1491,7 +1524,7 @@ window.pmShow=function(){
   m.classList.remove("hide")
 };
 window.askPush=function(){try{
-  if(window.__copia)return;
+  if(window.__copia||window.__antigo)return;
   if(!window.Notification||Notification.permission!=="default")return;
   var OS=window.OneSignal;
   if(window.__osReady&&OS&&OS.Notifications){if(!OS.Notifications.isPushSupported()||OS.Notifications.permission)return}
@@ -1510,7 +1543,7 @@ window.osReg=function(){try{
   Promise.resolve(O.Notifications.requestPermission()).then(function(){if(!O.User.PushSubscription.optedIn)return O.User.PushSubscription.optIn()}).catch(function(){}).then(function(){window.__osReg=0;if(window.pushSync)pushSync()})
 }catch(e){window.__osReg=0}};
 OneSignalDeferred.push(function(OneSignal){
-  if(window.__copia)return;
+  if(window.__copia||window.__antigo)return;
   return OneSignal.init({appId:"85b2645b-6163-4507-a1cc-a2a93852b542",serviceWorkerPath:"sw.js",serviceWorkerParam:{scope:"/"},notifyButton:{enable:false},welcomeNotification:{title:"Avisos ativados",message:"Pronto! Agora os avisos chegam no seu celular."},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:false,text:{actionMessage:"Quer receber notificações do rastreio dos produtos e lembretes da parceria?",acceptButton:"Permitir",cancelButton:"Agora não"},delay:{pageViews:1,timeDelay:2}}]}}}).then(function(){
     window.__osReady=1;
     function fo(){try{osReg()}catch(e){}}
