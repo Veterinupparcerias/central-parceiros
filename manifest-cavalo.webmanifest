@@ -2,7 +2,7 @@
  "id": "/?app=cavalo",
  "name": "Central VeterinUp | Cavalo Forte",
  "short_name": "Central Cavalo",
- "start_url": "./#cavalo",
+ "start_url": "./?atalho=1#cavalo",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",

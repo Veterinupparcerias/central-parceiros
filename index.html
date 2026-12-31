@@ -1570,19 +1570,22 @@ window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname)
     if(d.mostrar===1){mostra($("cdF"));$("chOk").textContent="Entrar";return}
     if(!/^(cavalo|cachorro)$/.test(d.marca)||!/^[A-Za-z0-9_-]{15,}$/.test(d.pasta))return;
     location.hash="#"+d.marca+"/"+d.pasta});
+  /* Pelo link, pede login ou cadastro toda vez. So abre direto pelo atalho do celular (ou voltando do login, que traz a pasta no endereco). */
+  function noEndereco(){return /^#(cavalo|cachorro)\/[A-Za-z0-9_-]{15,}/.test(location.hash)}
+  var LIB=SA||noEndereco()||/[?&]atalho=1/.test(location.search),P0={cavalo:pasta("cavalo"),cachorro:pasta("cachorro")};
   /* Terminou em outra janela: ao voltar, entra sozinho. */
-  function voltou(){var b=marca();if(document.body.classList.contains("trava")&&pasta(b))location.hash="#"+b+"/"+pasta(b)}
+  function voltou(){var b=marca();if(document.body.classList.contains("trava")&&pasta(b)&&pasta(b)!==P0[b])location.hash="#"+b+"/"+pasta(b)}
   window.addEventListener("storage",voltou);window.addEventListener("focus",voltou);window.addEventListener("pageshow",voltou);document.addEventListener("visibilitychange",voltou);
   $("chOk").addEventListener("click",buscar);$("chIn").addEventListener("keydown",function(e){if(e.key==="Enter")buscar()});
-  function ver(){var b=marca(),ok=b==="cavalo"||b==="cachorro",q=flag();
-    var fecha=ok&&!pasta(b)&&(!!q||!(pasta("cavalo")||pasta("cachorro")));
+  function ver(){var b=marca(),ok=b==="cavalo"||b==="cachorro",q=flag();if(noEndereco())LIB=true;
+    var fecha=ok&&(!LIB||!pasta(b)&&(!!q||!(pasta("cavalo")||pasta("cachorro"))));
     c.classList.toggle("hide",!fecha);document.body.classList.toggle("trava",fecha);
     if(fecha){if(!SA)flag(1);try{if(localStorage.getItem("cvu_cad")!==b)localStorage.setItem("cvu_welcome_"+b,"1")}catch(e){}var w=$("wel");if(w)w.classList.add("hide")}
     if(ok&&!fecha&&pasta(b)){tiraCad();
       try{if(localStorage.getItem("cvu_cad")===b){localStorage.removeItem("cvu_cad");var W=$("wel");if(!localStorage.getItem("cvu_welcome_"+b)&&W&&W.classList.contains("hide"))$("replayWelcome").click()}}catch(e){}}
     if(!fecha&&ok&&q&&pasta(b)){if(document.readyState==="complete")instalar();else window.addEventListener("load",instalar)}
     /* iPhone: o icone da tela inicial guarda este endereco, entao ele precisa levar a pasta. */
-    if(ok&&pasta(b)&&location.hash==="#"+b)history.replaceState(null,"","#"+b+"/"+pasta(b));
+    if(!fecha&&ok&&pasta(b)&&location.hash==="#"+b)history.replaceState(null,"","#"+b+"/"+pasta(b));
   }
   ver();window.addEventListener("hashchange",ver);document.addEventListener("click",function(e){if(e.target.closest("[data-pick]"))ver()});
   window.addEventListener("pageshow",function(){$("chOk").textContent="Entrar"})

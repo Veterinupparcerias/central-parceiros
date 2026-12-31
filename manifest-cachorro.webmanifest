@@ -2,7 +2,7 @@
  "id": "/?app=cachorro",
  "name": "Central VeterinUp | Cachorro Forte",
  "short_name": "Central Cachorro",
- "start_url": "./#cachorro",
+ "start_url": "./?atalho=1#cachorro",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
