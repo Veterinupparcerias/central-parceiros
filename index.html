@@ -541,7 +541,7 @@ function realcar(){
 /* link direto da moldura: ?c=moldura */
 if(/[?&]c=moldura/.test(location.search))setTimeout(function(){window.abrirCampanha&&window.abrirCampanha(br())},900);
 /* quem negou os avisos ve o lembrete toda vez que abre */
-if(window.Notification&&Notification.permission==="denied"){var nl=E("div","card");nl.style.cssText="margin:0 0 14px;border:2px solid #e0004d";nl.appendChild(E("h3","","Os seus avisos estão bloqueados"));var np=E("p","","Para receber as campanhas: abra os ajustes do celular, procure Notificações, escolha este app e toque em Permitir.");np.style.fontSize="13px";nl.appendChild(np);box.parentNode.insertBefore(nl,box)}
+if(!/github\.io$/.test(location.hostname)&&window.Notification&&Notification.permission==="denied"){var nl=E("div","card");nl.style.cssText="margin:0 0 14px;border:2px solid #e0004d";nl.appendChild(E("h3","","Os seus avisos estão bloqueados"));var np=E("p","","Para receber as campanhas: abra os ajustes do celular, procure Notificações, escolha este app e toque em Permitir.");np.style.fontSize="13px";nl.appendChild(np);box.parentNode.insertBefore(nl,box)}
 var av=$("#avList");if(av){new MutationObserver(realcar).observe(av,{childList:true});realcar()}
 function mostrar(n){
   i=(n+l.length)%l.length;left=T;
