@@ -101,6 +101,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--a);outline-offse
 .tag.t{background:var(--teal)}
 .ttk{background:#161616;color:#fff;border-radius:20px;padding:22px 18px}
 .ttk h2{margin:8px 0 6px}
+.ttm{position:relative;margin:16px auto 0;width:100%;max-width:560px;border-radius:20px;overflow:hidden;background:#8CCAE0;aspect-ratio:auto}
+.ttm::before{content:"";display:block;padding-bottom:calc(125% + 76px)}
+.ttm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:600px){.ttm{width:calc(100% + 32px);max-width:none;margin-left:-16px;border-radius:0}}
 .ttk p{color:#d6d9da;font-size:14px}
 .ttk .pill{background:#25f4ee;color:#111;font-weight:800;font-size:11px;border-radius:999px;padding:4px 10px;letter-spacing:.05em}
 .ttk .hi{margin-top:14px;background:#fff;color:#161616;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
@@ -865,22 +869,18 @@ montar();
     <span class="pill">TIKTOK SHOP</span>
     <h2 id="ttTitle">Venda também pelo TikTok Shop</h2>
     <p id="ttText"></p>
-    <div class="hi" id="ttHi">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-      <div><b id="ttHiN">Pasta Super MO</b><span id="ttHiT"></span></div>
-    </div>
   </div>
+
+  <div class="ttm"><iframe id="ttMat" title="Material do TikTok Shop, em telas que passam para o lado" data-src="tiktok-shop/"></iframe></div>
 
   <h2>Por que ser afiliado</h2>
   <div class="grid">
     <div class="card"><h3>Já conhece os produtos</h3><p class="note" style="margin-top:4px">Quem é parceiro apresenta com mais facilidade, porque já usa e já tem história para contar.</p></div>
-    <div class="card"><h3>Seu conteúdo vira venda</h3><p class="note" style="margin-top:4px">O mesmo vídeo que você posta pode levar o seu público direto para comprar.</p></div>
     <div class="card"><h3>Conteúdo próprio para o TikTok Shop</h3><p class="note" style="margin-top:4px">O TikTok Shop tem uma lógica diferente do Instagram: o vídeo é de demonstração e de decisão de compra. Os roteiros e as orientações para ele são específicos, e eu passo direto para você.</p></div>
   </div>
 
   <div class="row" style="margin-top:16px">
-    <a class="btn dark" id="ttLink" target="_blank" rel="noopener">Ver a loja no TikTok</a>
-    <a class="btn alt" id="ttHelp" target="_blank" rel="noopener">Quero ser afiliado</a>
+    <a class="btn" id="ttHelp" target="_blank" rel="noopener">Quero ser afiliado</a>
   </div>
 </section>
 
@@ -1080,9 +1080,7 @@ function applyBrand(b){
   var id=$("#ideas");id.textContent="";
   B.ideas.forEach(function(x){var c=el("div","card");c.appendChild(el("h3","",x[0]));var p=el("p","note",x[1]);p.style.marginTop="4px";c.appendChild(p);id.appendChild(c)});
   $("#ttTitle").textContent=B.ttTitle;$("#ttText").textContent=B.ttText;
-  $("#ttHi").classList.toggle("hide",!B.ttHi);
-  if(B.ttHiN){$("#ttHiN").textContent=B.ttHiN;var _t=$("#ttHiT");_t.textContent="";_t.insertAdjacentHTML("afterbegin",TKM);_t.appendChild(document.createTextNode(B.ttHiT))}
-  setHref("#ttLink",LINKS.tiktok);setHref("#ttk2",LINKS.tiktok);
+  setHref("#ttk2",LINKS.tiktok);
   setHref("#ttHelp",WA+"?text="+encodeURIComponent("Olá, Geovana! Sou parceiro da "+B.name+" e quero saber como ser afiliado no TikTok Shop."));
   setHref("#wa1",LINKS.support);
   var g=LINKS.group[b];var ga=$("#waGroup");if(g){ga.href=g;ga.classList.remove("hide")}else ga.classList.add("hide");
@@ -1351,7 +1349,7 @@ function setManifest(){
 function go(v){
   $$(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});
   $$("#bn button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===v)});
-  window.scrollTo(0,0);store("cvu_view",v);if(v==="avisos")avOpen();
+  window.scrollTo(0,0);store("cvu_view",v);if(v==="tiktok"){var tm=$("#ttMat");if(!tm.src)tm.src=tm.getAttribute("data-src")}if(v==="avisos")avOpen();
 }
 document.addEventListener("click",function(e){
   var sv=e.target.closest(".fd-save");if(sv){saveFolder(sv.parentNode.querySelector(".fd-in"));return}
