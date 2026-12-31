@@ -626,11 +626,12 @@ montar();
       <a class="fd-go" target="_blank" rel="noopener">Abrir minha pasta e enviar</a>
     </div>
     <div class="fd-off">
-      <div class="fd-t">Ache a sua pasta</div>
-      <p>Digite o seu @ e toque em buscar.</p>
-      <input class="fd-in" placeholder="Digite o seu @ do Instagram" autocapitalize="none" autocorrect="off" inputmode="text">
-      <button type="button" class="fd-save">Buscar minha pasta</button>
-      <a class="fd-cad" target="_blank" rel="noopener">Ainda não fez o cadastro? Faça aqui</a>
+      <div class="fd-t">Já tem cadastro?</div>
+      <p>Entre com o seu Gmail.</p>
+      <input class="fd-in" placeholder="seunome@gmail.com" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" aria-label="Seu Gmail">
+      <div class="fd-how">O mesmo Gmail do seu Drive, que você usou no cadastro.</div>
+      <button type="button" class="fd-save" style="margin-top:12px">Entrar</button>
+      <a class="fd-cad" target="_blank" rel="noopener">Primeira vez? Fazer meu cadastro</a>
     </div>
   </div>
 
@@ -784,11 +785,12 @@ montar();
       <a class="fd-go" target="_blank" rel="noopener">Abrir minha pasta e enviar</a>
     </div>
     <div class="fd-off">
-      <div class="fd-t">Ache a sua pasta</div>
-      <p>Digite o seu @ e toque em buscar.</p>
-      <input class="fd-in" placeholder="Digite o seu @ do Instagram" autocapitalize="none" autocorrect="off" inputmode="text">
-      <button type="button" class="fd-save">Buscar minha pasta</button>
-      <a class="fd-cad" target="_blank" rel="noopener">Ainda não fez o cadastro? Faça aqui</a>
+      <div class="fd-t">Já tem cadastro?</div>
+      <p>Entre com o seu Gmail.</p>
+      <input class="fd-in" placeholder="seunome@gmail.com" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" aria-label="Seu Gmail">
+      <div class="fd-how">O mesmo Gmail do seu Drive, que você usou no cadastro.</div>
+      <button type="button" class="fd-save" style="margin-top:12px">Entrar</button>
+      <a class="fd-cad" target="_blank" rel="noopener">Primeira vez? Fazer meu cadastro</a>
     </div>
   </div>
 
@@ -1484,12 +1486,14 @@ window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname)
   function instalar(){try{localStorage.removeItem("cvu_chegada")}catch(e){}
     setTimeout(function(){var i=$("ins");if(!i)return;var h=i.previousElementSibling||i;window.scrollTo(0,h.getBoundingClientRect().top+window.pageYOffset-90)},600)}
   if(pasta(b))return document.readyState==="complete"?instalar():window.addEventListener("load",instalar);
-  var c=caixa("ch","Achar a minha pasta",'<b>Qual é o seu @ do Instagram?</b><p>Assim o aplicativo já abre com a sua pasta. É só desta vez.</p><input id="chIn" type="text" placeholder="@seuinstagram" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Seu @ do Instagram"><button type="button" class="btn" id="chOk">Continuar</button><button type="button" class="btn alt" id="chNo">Agora não</button>');
-  function buscar(){var h=$("chIn").value.trim().replace(/^.*instagram\.com\//i,"").replace(/^@+/,"").replace(/[\/?].*$/,"").replace(/[^A-Za-z0-9._]/g,"");if(!h){$("chIn").focus();return}
-    $("chOk").textContent="Procurando...";location.href="https://script.google.com/macros/s/AKfycbzsCKGcRIepgHQLrPnthroPKrVWUXjYdfPFrkFRDhTDriAQT9zztIhXUKElY6samvrq9g/exec?marca="+marca()+"&buscar="+encodeURIComponent(h)}
+  var c=caixa("ch","Entrar no aplicativo",'<b>Já tem cadastro? Entre com o seu Gmail</b><input id="chIn" type="text" inputmode="email" autocomplete="email" placeholder="seunome@gmail.com" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Seu Gmail"><p style="font-size:12.5px;margin-top:-2px">O mesmo Gmail do seu Drive, que você usou no cadastro.</p><button type="button" class="btn" id="chOk">Entrar</button><button type="button" class="btn alt" id="chCad">Primeira vez? Fazer meu cadastro</button><button type="button" id="chNo" style="background:none;border:0;padding:8px;font:inherit;font-size:13px;color:#5b6164;text-decoration:underline;cursor:pointer">Agora não</button>');
+  var E="https://script.google.com/macros/s/AKfycbzsCKGcRIepgHQLrPnthroPKrVWUXjYdfPFrkFRDhTDriAQT9zztIhXUKElY6samvrq9g/exec?marca=";
+  function buscar(){var h=$("chIn").value.trim();if(!h){$("chIn").focus();return}
+    $("chOk").textContent="Entrando...";location.href=E+marca()+"&entrar="+encodeURIComponent(h)}
+  $("chCad").addEventListener("click",function(){location.href=E+marca()});
   $("chOk").addEventListener("click",buscar);$("chIn").addEventListener("keydown",function(e){if(e.key==="Enter")buscar()});
   $("chNo").addEventListener("click",function(){c.classList.add("hide");instalar()});
-  window.addEventListener("pageshow",function(){$("chOk").textContent="Continuar"})
+  window.addEventListener("pageshow",function(){$("chOk").textContent="Entrar"})
 })();
 if(window.__copia)document.querySelectorAll("svg text").forEach(function(t){if(t.textContent==="admirable-mochi...")t.textContent="central-parceiros"});
 window.pmShow=function(){
@@ -1559,7 +1563,7 @@ OneSignalDeferred.push(function(OneSignal){
 (function(){var N="https://script.google.com/macros/s/AKfycbzsCKGcRIepgHQLrPnthroPKrVWUXjYdfPFrkFRDhTDriAQT9zztIhXUKElY6samvrq9g/exec",O=/https:\/\/script\.google\.com\/macros\/s\/AKfycbzyKlwhg_[\w-]+\/exec/;
 function fix(){try{var C=window.CADASTRO,k;if(C){for(k in C){if(C[k])C[k]=C[k].replace(O,N)}}document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(O.test(h))a.setAttribute("href",h.replace(O,N))})}catch(e){}}
 document.addEventListener("DOMContentLoaded",function(){fix();new MutationObserver(fix).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]})});
-function busca(e,inp){var h=(inp&&inp.value||"").trim().replace(/^@+/,"").replace(/[^A-Za-z0-9._]/g,""),b=document.body.getAttribute("data-brand");if(!h||(b!=="cavalo"&&b!=="cachorro"))return;e.preventDefault();e.stopImmediatePropagation();location.href=N+"?marca="+b+"&buscar="+encodeURIComponent(h)}
+function busca(e,inp){var h=(inp&&inp.value||"").trim(),b=document.body.getAttribute("data-brand");if(!h||(b!=="cavalo"&&b!=="cachorro"))return;e.preventDefault();e.stopImmediatePropagation();location.href=N+"?marca="+b+"&entrar="+encodeURIComponent(h)}
 document.addEventListener("click",function(e){fix();var s=e.target.closest&&e.target.closest(".fd-save");if(s)busca(e,s.parentNode.querySelector(".fd-in"))},true);
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("fd-in"))busca(e,e.target)},true)})();
 </script></body>
