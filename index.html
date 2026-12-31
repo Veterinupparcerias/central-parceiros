@@ -373,6 +373,22 @@ body[data-brand=cachorro] .es-t .an{width:122px;left:-6px;top:52px}body[data-bra
 .es-l{list-style:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:2px 16px}
 .es-l li{padding:13px 0;border-top:1px solid var(--line)}.es-l li:first-child{border-top:0}
 .es-l b{display:block;font-size:15.5px;font-weight:800}.es-l span{display:block;font-size:14px;color:#4a5155;margin-top:2px}
+.qt{margin-top:16px;border-radius:24px;overflow:hidden;background:#1f1f1f;color:#fff}
+body[data-brand=cachorro] .qt{background:#542430}
+.qt-n{display:flex;align-items:center;gap:14px;padding:18px 20px 14px}.qt-n b{font-size:84px;font-weight:800;line-height:.9;letter-spacing:-.04em;color:#f1b51c}
+body[data-brand=cachorro] .qt-n b{color:#8CCAE0}
+.qt-n span{font-size:21px;font-weight:800;line-height:1.15}.qt-n small{display:block;font-size:14.5px;font-weight:600;margin-top:5px}
+.qt-g{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#f1b51c;color:#1f1f1f;font-size:15.5px;font-weight:800;line-height:1.3}
+body[data-brand=cachorro] .qt-g{background:#8CCAE0;color:#542430}
+.qt-g svg{flex:0 0 24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.qt-p{margin-top:12px;font-size:15.5px;line-height:1.45}.qt-p b{font-weight:800}
+.cb{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.cb-l{padding:14px 0}.cb-l+.cb-l{border-top:1px solid var(--line)}
+.cb-l p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-bottom:9px}.cb-l p b{font-size:16px;font-weight:800}.cb-l p span{font-size:13.5px;color:#4a5155}
+.cb-l>div{display:flex;gap:7px}.cb i{font-style:normal;font-weight:800;display:grid;place-items:center;border-radius:10px}
+.cb-l>div>i{flex:0 1 52px;height:44px;font-size:16px}
+.k1{background:#f1b51c;color:#1f1f1f}.k2{background:#8CCAE0;color:#20343c}.k3{background:#542430;color:#fff}
+.cb-l>.cb-r{flex-direction:column}.cb-r div{display:grid;grid-template-columns:1fr auto 1fr auto .7fr;align-items:center;gap:6px}.cb-r i{height:38px;font-size:13.5px}.cb-r u{text-decoration:none;font-weight:800;color:#5b6164}
 .ex-m{margin-top:22px}.ex-m:first-child{margin-top:0}
 .ex-t{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:20px;font-weight:800}
 .ex-t img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 46px}
@@ -829,6 +845,20 @@ montar();
 
   <div class="es" id="essencial">
     <h2>O que não pode faltar nos seus conteúdos</h2><em class="ob ob2">(obrigatório para marcar presença na parceria)</em>
+    <div class="qt">
+      <div class="qt-n"><b>25</b><span>vídeos na sua pasta<small>para cada marca</small></span></div>
+      <div class="qt-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Completou os 25, o seu próximo envio já está garantido</div>
+    </div>
+    <p class="qt-p"><b>Não precisa postar todos.</b> Mas todos precisam estar na sua pasta.</p>
+    <h3 class="ex-h">Grave 11 partes, monte 25</h3>
+    <div class="cb">
+      <div class="cb-l"><p><b>1. Grave 5 ganchos</b><span>3 segundos cada</span></p><div><i class="k1">1</i><i class="k1">2</i><i class="k1">3</i><i class="k1">4</i><i class="k1">5</i></div></div>
+      <div class="cb-l"><p><b>2. Grave 5 copys</b><span>10 segundos cada</span></p><div><i class="k2">1</i><i class="k2">2</i><i class="k2">3</i><i class="k2">4</i><i class="k2">5</i></div></div>
+      <div class="cb-l"><p><b>3. Grave 1 CTA</b><span>5 segundos</span></p><div><i class="k3">1</i></div></div>
+      <div class="cb-l"><p><b>4. Junte e vá trocando</b><span>5 ganchos x 5 copys = 25 vídeos</span></p>
+        <div class="cb-r"><div><i class="k1">Gancho 1</i><u>+</u><i class="k2">Copy 1</i><u>+</u><i class="k3">CTA</i></div><div><i class="k1">Gancho 2</i><u>+</u><i class="k2">Copy 1</i><u>+</u><i class="k3">CTA</i></div><div><i class="k1">Gancho 3</i><u>+</u><i class="k2">Copy 1</i><u>+</u><i class="k3">CTA</i></div></div></div>
+    </div>
+    <h3 class="ex-h">O que mostrar no vídeo</h3>
     <p class="lead" style="margin-top:0">Reunimos o que mais deu certo até aqui. Conte sempre do seu jeito.</p>
     <div class="es-c"><div class="es-t" aria-hidden="true"><img class="an" id="esAn" alt=""><img class="pt" id="esPt" alt=""><span id="esLg"></span></div>
       <div><small>Primeiros 3 segundos</small><b id="esTi"></b><p id="esTx"></p></div></div>
