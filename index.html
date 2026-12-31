@@ -384,7 +384,7 @@ body[data-brand=cachorro] .k1{background:#8CCAE0;color:#542430}body[data-brand=c
 .cb>div{border-radius:18px;padding:16px 4px 14px;text-align:center;font-size:16px;font-weight:800}
 .cb svg{display:block;width:28px;height:28px;margin:0 auto 7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cb u{text-decoration:none;font-size:20px;font-weight:800}
-.tb{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid var(--line)}.tb span{display:flex;flex:0 0 auto}.tb img{width:54px;height:54px;border-radius:50%;border:3px solid #fff}.tb img+img{margin-left:-16px}.tb p{font-size:15px;line-height:1.4}.tb b{display:block;font-size:16.5px;font-weight:800;line-height:1.25;margin-bottom:3px}body[data-brand=cachorro] .tb{display:none}
+.tb{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid var(--line)}.tb span{display:flex;flex:0 0 auto}.tb .tx{display:block;flex:1;font-size:15px;line-height:1.4}.tb u{display:block;margin-top:7px;font-weight:800;text-underline-offset:3px}.tb img{width:54px;height:54px;border-radius:50%;border:3px solid #fff}.tb img+img{margin-left:-16px}.tb p{font-size:15px;line-height:1.4}.tb b{display:block;font-size:16.5px;font-weight:800;line-height:1.25;margin-bottom:3px}body[data-brand=cachorro] .tb{display:none}
 .cb-f{margin-top:12px;font-size:15.5px;line-height:1.45}
 .ex-m{margin-top:22px}.ex-m:first-child{margin-top:0}
 .ex-t{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:20px;font-weight:800}
@@ -852,7 +852,7 @@ montar();
       <img class="qt-i" id="qtI" alt="">
     </div>
     <p class="qt-p"><b>E não precisa postar todos.</b> Eles só precisam estar na sua pasta.</p>
-    <div class="tb"><span><img src="img/cachorro-avatar.png" alt=""><img src="img/gato-avatar.png" alt=""></span><p><b>Recebeu Cachorro Forte ou Gato Forte?</b>Eles também merecem aparecer nos seus vídeos.</p></div>
+    <button type="button" class="tb" id="tbC"><span><img src="img/cachorro-avatar.png" alt=""><img src="img/gato-avatar.png" alt=""></span><span class="tx"><b>Recebeu Cachorro Forte ou Gato Forte?</b>Eles também merecem aparecer nos seus vídeos.<u>Ver ideias prontas</u></span></button>
     <h3 class="ex-h">Você não grava 25 vezes</h3>
     <div class="cb">
       <div class="k1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>Gancho</div><u>+</u>
@@ -1263,6 +1263,7 @@ function renderEss(){$("#qtI").src="img/cx-"+brand+".webp";
   $("#ehAn").src=E.an;$("#ehPt").src=E.pt;$("#ehLg").textContent=E.lg;
 }
 $("#esHome").addEventListener("click",function(){go("conteudo")});
+$("#tbC").addEventListener("click",function(){var t=$$("#esGa .ex-m")[1];if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-84,behavior:"smooth"})});
 $("#msHome").addEventListener("click",function(){go("parceria")});
 function renderBrief(B){
   var box=$("#brief");box.textContent="";
