@@ -1458,6 +1458,7 @@ if(b0){applyBrand(b0);go("inicio");if(!store("cvu_welcome_"+b0))openWel()}
 </script>
 <script>
 window.__copia=/github\.io$/.test(location.hostname);
+if(window.__copia)document.querySelectorAll("svg text").forEach(function(t){if(t.textContent==="admirable-mochi...")t.textContent="central-parceiros"});
 window.pmShow=function(){
   if(window.__copia)return;
   var m=document.getElementById("pm");
