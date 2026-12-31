@@ -1554,12 +1554,17 @@ window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname)
   /* Quem vai fazer o cadastro ve as boas-vindas quando volta. */
   $("chCad").addEventListener("click",function(){try{localStorage.setItem("cvu_cad",marca());localStorage.removeItem("cvu_welcome_"+marca())}catch(e){}abrir(E+marca())});
   /* EMB: cadastro e login abrem dentro do aplicativo e ele entra sozinho (precisa do codigo novo do cadastro). */
-  var EMB=!!window.__emb;
+  var EMB=true;
   function abrir(u,esconde){if(!EMB){location.href=u;return}
-    var f=$("cdF");if(f)f.remove();f=document.createElement("iframe");f.id="cdF";f.title="Cadastro";f.src=u;
-    f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:200;background:#f5f7f8;visibility:"+(esconde?"hidden":"visible");c.appendChild(f);
+    tiraCad();var f=document.createElement("iframe");f.id="cdF";f.title="Cadastro";f.src=u;
+    f.style.cssText="position:fixed;left:0;top:calc(48px + env(safe-area-inset-top));width:100%;height:calc(100% - 48px - env(safe-area-inset-top));border:0;z-index:200;background:#f5f7f8;visibility:hidden";c.appendChild(f);if(!esconde)mostra(f);
     if(esconde)setTimeout(function(){mostra(f)},9000)}
-  function mostra(f){if(f&&f.isConnected)f.style.visibility="visible"}
+  function mostra(f){if(!f||!f.isConnected||$("cdV"))return;f.style.visibility="visible";
+    var v=document.createElement("button");v.id="cdV";v.type="button";v.textContent="Voltar";
+    v.style.cssText="position:fixed;left:0;right:0;top:0;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;border:0;z-index:201;background:#1f1f1f;color:#fff;font:700 15px Montserrat,system-ui,sans-serif;text-align:left;visibility:visible";
+    /* Voltou sem terminar: na proxima vez abre na pagina do Google, como antes. */
+    v.addEventListener("click",function(){EMB=false;tiraCad();$("chOk").textContent="Entrar"});c.appendChild(v)}
+  function tiraCad(){["cdF","cdV"].forEach(function(i){var x=$(i);if(x)x.remove()})}
   window.addEventListener("message",function(e){var d=e.data;
     if(!$("cdF")||!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!d||d.cvu!==1)return;
     if(d.mostrar===1){mostra($("cdF"));$("chOk").textContent="Entrar";return}
@@ -1573,7 +1578,7 @@ window.__antigo=/^admirable-mochi-b0e341\.netlify\.app$/.test(location.hostname)
     var fecha=ok&&!pasta(b)&&(!!q||!(pasta("cavalo")||pasta("cachorro")));
     c.classList.toggle("hide",!fecha);document.body.classList.toggle("trava",fecha);
     if(fecha){if(!SA)flag(1);try{if(localStorage.getItem("cvu_cad")!==b)localStorage.setItem("cvu_welcome_"+b,"1")}catch(e){}var w=$("wel");if(w)w.classList.add("hide")}
-    if(ok&&!fecha&&pasta(b)){var cf=$("cdF");if(cf)cf.remove();
+    if(ok&&!fecha&&pasta(b)){tiraCad();
       try{if(localStorage.getItem("cvu_cad")===b){localStorage.removeItem("cvu_cad");var W=$("wel");if(!localStorage.getItem("cvu_welcome_"+b)&&W&&W.classList.contains("hide"))$("replayWelcome").click()}}catch(e){}}
     if(!fecha&&ok&&q&&pasta(b)){if(document.readyState==="complete")instalar();else window.addEventListener("load",instalar)}
     /* iPhone: o icone da tela inicial guarda este endereco, entao ele precisa levar a pasta. */
